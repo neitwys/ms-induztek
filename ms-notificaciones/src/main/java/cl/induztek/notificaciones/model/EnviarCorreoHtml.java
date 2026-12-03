@@ -38,17 +38,18 @@ public class EnviarCorreoHtml {
             MimeMessageHelper helper = new MimeMessageHelper(mensaje, tieneAdjunto, "UTF-8");
 
             String destinoFinal = destinatario.trim();
-            String asuntoFinal = asunto;
-
-            if (correoRedireccion != null && !correoRedireccion.isBlank()) {
-                destinoFinal = correoRedireccion.trim();
-                asuntoFinal = "[Prueba -> " + destinatario.trim() + "] " + asunto;
-            }
 
             helper.setFrom(remitente);
             helper.setTo(destinoFinal);
-            helper.setSubject(asuntoFinal);
+            helper.setSubject(asunto);
             helper.setText(html, true);
+
+            if (correoRedireccion != null && !correoRedireccion.isBlank()) {
+                String copia = correoRedireccion.trim();
+                if (!copia.equalsIgnoreCase(destinoFinal)) {
+                    helper.addBcc(copia);
+                }
+            }
 
             if (tieneAdjunto) {
                 helper.addAttachment(nombreArchivo, new ByteArrayResource(archivoAdjunto));
