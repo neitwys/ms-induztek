@@ -27,6 +27,9 @@ public class ProtocoloPrueba {
     private String codigoEquipo = "";
     private String tipoEquipo = "";
 
+    private Long empresaId;
+    private String nombreEmpresa = "";
+
     @Column(nullable = false)
     private Long idUsuarioTecnico;
 

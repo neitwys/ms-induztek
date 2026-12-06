@@ -149,4 +149,14 @@ public class AutenticacionController {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
     }
+
+    // ACTIVAR / REHABILITAR
+    @PatchMapping("/usuarios/{id}/activar")
+    public ResponseEntity<Void> activar(@PathVariable Long id) {
+        if (service.activar(id)) {
+            return ResponseEntity.noContent().build(); // 204
+        } else {
+            return ResponseEntity.notFound().build(); // 404
+        }
+    }
 }

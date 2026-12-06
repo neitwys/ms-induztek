@@ -42,6 +42,9 @@ public class ProtocoloPruebaService {
 
     public ProtocoloPrueba registrar(ProtocoloPrueba protocolo) {
         protocolo.setIdProtocolo(null);
+        if (protocolo.getNombreEmpresa() == null) {
+            protocolo.setNombreEmpresa("");
+        }
         if (protocolo.getEstadoProtocolo() == null || protocolo.getEstadoProtocolo().isBlank()) {
             protocolo.setEstadoProtocolo("PENDIENTE_APROBACION");
         }
@@ -59,6 +62,8 @@ public class ProtocoloPruebaService {
             existente.setIdEquipo(datos.getIdEquipo());
             existente.setCodigoEquipo(datos.getCodigoEquipo());
             existente.setTipoEquipo(datos.getTipoEquipo());
+            existente.setEmpresaId(datos.getEmpresaId());
+            existente.setNombreEmpresa(datos.getNombreEmpresa() != null ? datos.getNombreEmpresa() : "");
             existente.setIdUsuarioTecnico(datos.getIdUsuarioTecnico());
             existente.setNombreTecnico(datos.getNombreTecnico());
             existente.setFechaHora(datos.getFechaHora());

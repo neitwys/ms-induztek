@@ -203,6 +203,17 @@ public class AutenticacionService {
         repository.save(usuario);
         return true;
     }
+    // ACTIVAR / REHABILITAR
+    public boolean activar(Long id) {
+        Optional<Usuario> usuarioOpt = repository.findById(id);
+        if (usuarioOpt.isEmpty()) {
+            return false;
+        }
+        Usuario usuario = usuarioOpt.get();
+        usuario.setActivo(true);
+        repository.save(usuario);
+        return true;
+    }
 
     /*
     // DELETE
