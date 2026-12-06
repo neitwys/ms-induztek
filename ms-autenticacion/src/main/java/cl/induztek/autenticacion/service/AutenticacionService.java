@@ -204,13 +204,20 @@ public class AutenticacionService {
         return true;
     }
 
+    /*
     // DELETE
+    
     public boolean eliminar(Long id) {
         if (!repository.existsById(id)) {
             return false;
         }
         repository.deleteById(id);
         return true;
+    }
+*/
+        // DELETE (desactivación lógica en vez de borrado físico)
+    public boolean eliminar(Long id) {
+        return deshabilitar(id);
     }
 
     // UPDATE AVATAR

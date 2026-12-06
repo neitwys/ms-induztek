@@ -78,8 +78,8 @@ public class AutenticacionController {
             return ResponseEntity.notFound().build(); // 404
         }
     }
-
-    // DELETE
+    
+       // DELETE
     @DeleteMapping("/eliminar/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         if (service.eliminar(id)) {
@@ -88,7 +88,7 @@ public class AutenticacionController {
             return ResponseEntity.notFound().build(); // 404
         }
     }
-
+    
     // -- LOGIN -- //
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO request) {
